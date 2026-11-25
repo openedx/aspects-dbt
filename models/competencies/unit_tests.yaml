@@ -1,0 +1,66 @@
+unit_tests:
+  - name: test_dim_most_recent_competency_criteria
+    description: >
+      Parses graded_rule_op and graded_rule_value from rule_payload for Grade rules,
+      from a rule profile or an override, and leaves them '' and 0 for any other rule
+      type, even when its payload has an op and a value. Parses time_last_dumped with
+      microseconds.
+    model: dim_most_recent_competency_criteria
+    config:
+      tags: 'ci'
+    given:
+      - input: source("event_sink", "competency_criterion")
+        format: sql
+        rows: |
+          -- A Grade rule from a rule profile.
+          select toInt64(1) as id, toUUID('00000000-0000-0000-0000-000000000001') as uuid,
+              toInt64(10) as leaf_group_id, toInt64(100) as tag_id, toInt64(5) as taxonomy_id,
+              'block-v1:Org0+A+R+type@sequential+block@s1' as object_id,
+              'course-v1:Org0+A+R' as course_key,
+              toLowCardinality('profile') as rule_source, toInt64(7) as rule_profile_id,
+              toLowCardinality('Grade') as rule_type,
+              '{"op": "gte", "scale": "percent", "value": 0.8}' as rule_payload,
+              toUInt8(0) as archived,
+              toUUID('00000000-0000-0000-0000-0000000000d1') as dump_id,
+              '2026-12-10 03:00:00.123456+00:00' as time_last_dumped
+          -- A Grade override, with an integer value and archived.
+          union all
+          select toInt64(2), toUUID('00000000-0000-0000-0000-000000000002'), toInt64(10),
+              toInt64(101), toInt64(5), 'block-v1:Org0+A+R+type@sequential+block@s2',
+              'course-v1:Org0+A+R', toLowCardinality('override'), toInt64(0),
+              toLowCardinality('Grade'), '{"op": "eq", "scale": "percent", "value": 1}',
+              toUInt8(1), toUUID('00000000-0000-0000-0000-0000000000d2'),
+              '2026-12-10 03:00:00.000000+00:00'
+          -- Another rule type: its op and value are not parsed.
+          union all
+          select toInt64(3), toUUID('00000000-0000-0000-0000-000000000003'), toInt64(11),
+              toInt64(100), toInt64(5), 'block-v1:Org0+A+R+type@sequential+block@s3',
+              'course-v1:Org0+A+R', toLowCardinality('profile'), toInt64(8),
+              toLowCardinality('Completion'), '{"op": "gte", "value": 0.5}',
+              toUInt8(0), toUUID('00000000-0000-0000-0000-0000000000d3'),
+              '2026-12-10 03:00:00.000000+00:00'
+    expect:
+      format: sql
+      rows: |
+        select toInt64(1) as id, toUUID('00000000-0000-0000-0000-000000000001') as uuid,
+            toInt64(10) as leaf_group_id, toInt64(100) as tag_id, toInt64(5) as taxonomy_id,
+            'block-v1:Org0+A+R+type@sequential+block@s1' as object_id,
+            'course-v1:Org0+A+R' as course_key,
+            toLowCardinality('profile') as rule_source, toInt64(7) as rule_profile_id,
+            toLowCardinality('Grade') as rule_type,
+            '{"op": "gte", "scale": "percent", "value": 0.8}' as rule_payload,
+            'gte' as graded_rule_op, toFloat64(0.8) as graded_rule_value,
+            toUInt8(0) as archived,
+            toDateTime64('2026-12-10 03:00:00.123456', 6) as time_last_dumped
+        union all
+        select toInt64(2), toUUID('00000000-0000-0000-0000-000000000002'), toInt64(10),
+            toInt64(101), toInt64(5), 'block-v1:Org0+A+R+type@sequential+block@s2',
+            'course-v1:Org0+A+R', toLowCardinality('override'), toInt64(0),
+            toLowCardinality('Grade'), '{"op": "eq", "scale": "percent", "value": 1}',
+            'eq', toFloat64(1), toUInt8(1), toDateTime64('2026-12-10 03:00:00', 6)
+        union all
+        select toInt64(3), toUUID('00000000-0000-0000-0000-000000000003'), toInt64(11),
+            toInt64(100), toInt64(5), 'block-v1:Org0+A+R+type@sequential+block@s3',
+            'course-v1:Org0+A+R', toLowCardinality('profile'), toInt64(8),
+            toLowCardinality('Completion'), '{"op": "gte", "value": 0.5}',
+            '', toFloat64(0), toUInt8(0), toDateTime64('2026-12-10 03:00:00', 6)

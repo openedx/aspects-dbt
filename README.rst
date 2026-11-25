@@ -81,6 +81,8 @@ As of version 7.0.0 this project uses ASPECTS_RAW_XAPI_TABLE as the source for x
 
 The competency models (``dim_learner_most_recent_competency_status``, ``dim_learner_most_recent_competency_course_status``) and the ``taxonomy_type`` column of ``dim_most_recent_taxonomies`` need tutor-contrib-aspects migrations 0043 to 0045 applied before ``dbt run``. Taxonomies dumped before migration 0045 read ``tags`` until they are dumped again with ``dump_data_to_clickhouse --object taxonomy --force``. Adding the ``taxonomy_type`` column changes an existing materialized view, so existing installs need ``dbt run --full-refresh --select dim_most_recent_taxonomies+`` once after upgrading.
 
+The competency criterion models (``dim_most_recent_competency_criteria``, ``dim_learner_most_recent_competency_criterion_status``) need tutor-contrib-aspects migration 0047 applied before ``dbt run``, and openedx-core 1.33.0 or later on the LMS: older versions cannot resolve a criterion's rule, so the criterion sink stays off. The sinks only send rows on save, so existing installs backfill once with ``dump_data_to_clickhouse --object competency_criterion`` and ``dump_data_to_clickhouse --object student_competency_criterion_status``.
+
 More Help
 =========
 
