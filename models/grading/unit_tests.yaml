@@ -70,3 +70,60 @@ unit_tests:
       format: sql
       rows: |
        select * from grading_events_expected
+
+  - name: test_dim_learner_subsection_grades
+    description: "One record per learner and subsection from the earned statements; course grades and other verbs are left out"
+    model: dim_learner_subsection_grades
+    config:
+      tags: 'ci'
+    given:
+      - input: ref('grading_events')
+        format: sql
+        rows: |
+          -- Learner A, subsection S1: graded three times, highest grade in the middle.
+          select toUUID('00000000-0000-0000-0000-000000000001') as event_id,
+              toDateTime('2026-11-01 10:00:00') as emission_time, 'actor-a' as actor_id,
+              'http://lms/xblock/block-v1:Org0+C+R+type@sequential+block@s1' as object_id,
+              toLowCardinality('course-v1:Org0+C+R') as course_key, toLowCardinality('Org0') as org,
+              toLowCardinality('http://id.tincanapi.com/verb/earned') as verb_id,
+              toFloat32(0.5) as scaled_score, '' as approving_state
+          union all
+          select toUUID('00000000-0000-0000-0000-000000000002'), toDateTime('2026-11-02 10:00:00'),
+              'actor-a', 'http://lms/xblock/block-v1:Org0+C+R+type@sequential+block@s1',
+              toLowCardinality('course-v1:Org0+C+R'), toLowCardinality('Org0'),
+              toLowCardinality('http://id.tincanapi.com/verb/earned'), toFloat32(0.7), ''
+          union all
+          select toUUID('00000000-0000-0000-0000-000000000003'), toDateTime('2026-11-03 10:00:00'),
+              'actor-a', 'http://lms/xblock/block-v1:Org0+C+R+type@sequential+block@s1',
+              toLowCardinality('course-v1:Org0+C+R'), toLowCardinality('Org0'),
+              toLowCardinality('http://id.tincanapi.com/verb/earned'), toFloat32(0.6), ''
+          -- Learner A, a course grade: left out.
+          union all
+          select toUUID('00000000-0000-0000-0000-000000000004'), toDateTime('2026-11-01 09:00:00'),
+              'actor-a', 'http://lms/course/course-v1:Org0+C+R',
+              toLowCardinality('course-v1:Org0+C+R'), toLowCardinality('Org0'),
+              toLowCardinality('http://id.tincanapi.com/verb/earned'), toFloat32(1), ''
+          -- Learner B, subsection S1: graded once.
+          union all
+          select toUUID('00000000-0000-0000-0000-000000000005'), toDateTime('2026-11-04 10:00:00'),
+              'actor-b', 'http://lms/xblock/block-v1:Org0+C+R+type@sequential+block@s1',
+              toLowCardinality('course-v1:Org0+C+R'), toLowCardinality('Org0'),
+              toLowCardinality('http://id.tincanapi.com/verb/earned'), toFloat32(0.25), ''
+          -- Learner B, an evaluated statement on S1: left out.
+          union all
+          select toUUID('00000000-0000-0000-0000-000000000006'), toDateTime('2026-11-05 10:00:00'),
+              'actor-b', 'http://lms/xblock/block-v1:Org0+C+R+type@sequential+block@s1',
+              toLowCardinality('course-v1:Org0+C+R'), toLowCardinality('Org0'),
+              toLowCardinality('https://w3id.org/xapi/acrossx/verbs/evaluated'), toFloat32(1), ''
+    expect:
+      format: sql
+      rows: |
+        select toLowCardinality('Org0') as org, toLowCardinality('course-v1:Org0+C+R') as course_key,
+            'actor-a' as actor_id, 'block-v1:Org0+C+R+type@sequential+block@s1' as subsection_block_id,
+            toUInt64(3) as grade_write_count, toFloat32(0.7) as highest_grade,
+            toFloat32(0.6) as latest_grade, toDateTime('2026-11-01 10:00:00') as first_graded_at,
+            toDateTime('2026-11-03 10:00:00') as last_graded_at
+        union all
+        select toLowCardinality('Org0'), toLowCardinality('course-v1:Org0+C+R'), 'actor-b',
+            'block-v1:Org0+C+R+type@sequential+block@s1', toUInt64(1), toFloat32(0.25),
+            toFloat32(0.25), toDateTime('2026-11-04 10:00:00'), toDateTime('2026-11-04 10:00:00')
