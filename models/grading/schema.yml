@@ -76,6 +76,39 @@ models:
         data_type: String
         description: "The most recent approving_state of the learner's grade"
 
+  - name: dim_learner_subsection_grades
+    docs:
+        node_color: '{{ var("color_xapi") }}'
+    description: "One record per learner per subsection with a grade written by the LMS: highest and latest grade, first and last grade time, and how many times the grade was written. Ungraded (practice) subsections are included; filter on `dim_course_blocks.graded` to leave them out. Only covers events within the data TTL"
+    columns:
+      - name: org
+        data_type: String
+        description: '{{ doc("org") }}'
+      - name: course_key
+        data_type: String
+        description: '{{ doc("course_key") }}'
+      - name: actor_id
+        data_type: String
+        description: '{{ doc("actor_id") }}'
+      - name: subsection_block_id
+        data_type: String
+        description: '{{ doc("subsection_block_id") }}'
+      - name: grade_write_count
+        data_type: UInt64
+        description: "How many times the LMS wrote the learner's grade for the subsection: submissions, rescores, overrides and regrades, not attempts"
+      - name: highest_grade
+        data_type: Float32
+        description: "The highest grade written for the learner on the subsection, between 0 and 1, including grades later lowered by an override. A subsection with nothing to score is written as 0"
+      - name: latest_grade
+        data_type: Float32
+        description: "The grade from the most recent grade write, between 0 and 1. Writes in the same second are not ordered. A subsection with nothing to score is written as 0"
+      - name: first_graded_at
+        data_type: DateTime
+        description: "Timestamp, to the second, of the first grade write for the learner on the subsection"
+      - name: last_graded_at
+        data_type: DateTime
+        description: "Timestamp, to the second, of the most recent grade write for the learner on the subsection"
+
   - name: dim_student_status
     description: "One record per learner per course for the most recent grade and enrollment status"
     columns:
