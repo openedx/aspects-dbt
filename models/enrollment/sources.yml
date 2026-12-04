@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: event_sink
+    database: "{{ env_var('ASPECTS_EVENT_SINK_DATABASE', 'event_sink')}}"
+    tables:
+      - name: course_enrollment
+        description: "Course enrollments from the CourseEnrollment model, keyed by the learner's xAPI actor id: dumped on every enrollment change and in full by dump_data_to_clickhouse. A ReplacingMergeTree on time_last_dumped, so older dumps of a row are merged away. Holds no PII"
+        columns:
+          - name: id
+            description: '{{ doc("id") }}'
+            type: Int32
+          - name: course_key
+            description: '{{ doc("course_key") }}'
+            type: String
+          - name: created
+            description: "When the learner first enrolled"
+            type: String
+          - name: is_active
+            description: "False once the learner unenrolled"
+            type: Bool
+          - name: mode
+            description: "The enrollment mode, such as audit or verified"
+            type: LowCardinality(String)
+          - name: dump_id
+            description: '{{ doc("dump_id") }}'
+            type: UUID
+          - name: time_last_dumped
+            description: '{{ doc("time_last_dumped") }}'
+            type: DateTime64(6, 'UTC')
+          - name: actor_id
+            description: "The learner's xAPI actor id"
+            type: String
