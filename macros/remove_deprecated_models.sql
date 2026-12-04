@@ -29,6 +29,9 @@
     }}
 
     -- https://github.com/openedx/aspects-dbt/pull/111/
+    {#- Only the old course_enrollment_mv view is dropped. An ("mv", event_sink,
+        "course_enrollment") entry would also drop the table event_sink.course_enrollment,
+        which is the live course_enrollment sink table. -#}
     {% set models_to_drop = [
         ("view", reporting, "fact_completions"),
         ("view", xapi, "fact_forum_interactions"),
@@ -57,7 +60,7 @@
         ("view", reporting, "fact_learner_response_attempts"),
         ("view", reporting, "fact_video_segments_mv"),
         ("view", reporting, "fact_video_engagement_mv"),
-        ("mv", event_sink, "course_enrollment"),
+        ("view", event_sink, "course_enrollment_mv"),
         ("mv", event_sink, "course_relationships"),
         ("mv", xapi, "forum_events"),
         ("mv", reporting, "video_transcript_events"),
