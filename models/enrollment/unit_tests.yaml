@@ -48,3 +48,50 @@ unit_tests:
       format: sql
       rows: |
         select * from fact_enrollments_expected
+  - name: test_dim_most_recent_course_enrollment
+    description: >
+      Keeps the latest dump of each enrollment, including an unenrollment, keyed by the
+      learner's xAPI actor id. Leaves out rows without an actor id.
+    model: dim_most_recent_course_enrollment
+    config:
+      tags: 'ci'
+    given:
+      - input: source("event_sink", "course_enrollment")
+        format: sql
+        rows: |
+          -- Learner 1, course A: enrolled before xAPI, then dumped again.
+          select toInt32(1) as id, 'course-v1:Org0+A+R' as course_key,
+              '2025-11-04 10:00:00.000000+00:00' as created, true as is_active,
+              toLowCardinality('audit') as mode,
+              toUUID('00000000-0000-0000-0000-000000000001') as dump_id,
+              toDateTime64('2026-11-24 03:00:00', 6, 'UTC') as time_last_dumped,
+              '10000000-0000-0000-0000-000000000001' as actor_id
+          union all
+          select toInt32(1), 'course-v1:Org0+A+R', '2025-11-04 10:00:00.000000+00:00', true,
+              toLowCardinality('verified'), toUUID('00000000-0000-0000-0000-000000000002'),
+              toDateTime64('2026-11-25 03:00:00', 6, 'UTC'), '10000000-0000-0000-0000-000000000001'
+          -- Learner 1, course B: unenrolled after the last full dump.
+          union all
+          select toInt32(2), 'course-v1:Org1+B+R', '2026-01-01 10:00:00.000000+00:00', true,
+              toLowCardinality('audit'), toUUID('00000000-0000-0000-0000-000000000003'),
+              toDateTime64('2026-11-25 03:00:00', 6, 'UTC'), '10000000-0000-0000-0000-000000000001'
+          union all
+          select toInt32(2), 'course-v1:Org1+B+R', '2026-01-01 10:00:00.000000+00:00', false,
+              toLowCardinality('audit'), toUUID('00000000-0000-0000-0000-000000000004'),
+              toDateTime64('2026-11-25 09:00:00', 6, 'UTC'), '10000000-0000-0000-0000-000000000001'
+          -- A row without an actor id.
+          union all
+          select toInt32(3), 'course-v1:Org0+A+R', '2026-02-01 10:00:00.000000+00:00', true,
+              toLowCardinality('audit'), toUUID('00000000-0000-0000-0000-000000000005'),
+              toDateTime64('2026-11-25 03:00:00', 6, 'UTC'), ''
+    expect:
+      format: sql
+      rows: |
+        select 'Org0' as org, 'course-v1:Org0+A+R' as course_key,
+            '10000000-0000-0000-0000-000000000001' as actor_id, 'registered' as enrollment_status,
+            toLowCardinality('verified') as enrollment_mode,
+            toDateTime64('2025-11-04 10:00:00', 6) as created,
+            toDateTime64('2026-11-25 03:00:00', 6) as time_last_dumped
+        union all
+        select 'Org1', 'course-v1:Org1+B+R', '10000000-0000-0000-0000-000000000001', 'unregistered', toLowCardinality('audit'),
+            toDateTime64('2026-01-01 10:00:00', 6), toDateTime64('2026-11-25 09:00:00', 6)
