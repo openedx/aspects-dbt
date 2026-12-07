@@ -29,8 +29,18 @@ Model naming pattern:
 Installation
 ************
 
-1. ``pip install -r requirements.txt`` will install dbt and other required packages.
-2. ``dbt deps`` will install the dbt packages defined in `packages.yml <packages.yml>`_ (this step needs to be run when initializing your project or when changing the package list).
+Python requirements are managed with `uv <https://docs.astral.sh/uv/>`_.
+
+1. ``make requirements`` installs dbt and the other required Python packages into ``.venv``, then runs ``dbt deps`` to install the dbt packages defined in `packages.yml <packages.yml>`_.
+2. Run dbt with ``uv run dbt ...``, or activate the environment first with ``source .venv/bin/activate``.
+
+Updating requirements
+*********************
+
+* Python requirements are declared in `pyproject.toml <pyproject.toml>`_ and pinned in ``uv.lock``. The Aspects image installs the versions in ``uv.lock``.
+* dbt packages are declared as version ranges in `packages.yml <packages.yml>`_ and pinned in ``package-lock.yml``.
+* ``make upgrade`` moves both lock files to the newest versions allowed. A weekly GitHub workflow runs it and opens a pull request with the result.
+* To add or change a requirement, edit ``pyproject.toml`` or ``packages.yml``, then run ``uv lock`` or ``uv run dbt deps --upgrade``.
 
 Running dbt
 ***********

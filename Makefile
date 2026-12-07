@@ -1,12 +1,22 @@
+.PHONY: requirements upgrade format coverage unit-tests
+
+requirements: ## Install the pinned Python requirements and dbt packages
+	uv sync --locked
+	uv run dbt deps
+
+upgrade: ## Move uv.lock and package-lock.yml to the newest versions allowed
+	uv lock --upgrade
+	uv run dbt deps --upgrade
+
 format:
-	sqlfmt models macros
+	uv run sqlfmt models macros
 
 coverage:
-	dbt-coverage compute doc --cov-fail-under 1.0
+	uv run dbt-coverage compute doc --cov-fail-under 1.0
 
 unit-tests:
 	mv unit-test-seeds ci-seeds
-	dbt seed --full-refresh --exclude event_sink
-	dbt run --full-refresh --selector all_tests
-	dbt test --selector all_tests
+	uv run dbt seed --full-refresh --exclude event_sink
+	uv run dbt run --full-refresh --selector all_tests
+	uv run dbt test --selector all_tests
 	mv ci-seeds unit-test-seeds
