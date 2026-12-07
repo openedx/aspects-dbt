@@ -1,0 +1,7 @@
+version: 2
+
+seeds:
+  - name: enrollment_events_expected
+    config:
+      column_types:
+        event_id: UUID

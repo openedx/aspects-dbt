@@ -18,9 +18,10 @@ models:
         description: "The content level of the video"
         data_tests:
           - accepted_values:
-              values:
-                - 'section'
-                - 'subsection'
+              arguments:
+                values:
+                  - 'section'
+                  - 'subsection'
       - name: actor_id
         data_type: string
         description: '{{ doc("actor_id") }}'
@@ -29,10 +30,11 @@ models:
         description: "The engagement level of the learner with the video"
         data_tests:
           - accepted_values:
-              values:
-                - 'No videos viewed yet'
-                - 'At least one video viewed'
-                - 'All videos viewed'
+              arguments:
+                values:
+                  - 'No videos viewed yet'
+                  - 'At least one video viewed'
+                  - 'All videos viewed'
       - name: block_id
         data_type: String
         description: '{{ doc("block_id") }}'
