@@ -3,8 +3,8 @@ name = "aspects-dbt"
 version = "0.0.0"
 description = "dbt project for Open edX Aspects"
 requires-python = ">=3.11"
-# What the Aspects image needs to run this project. `make upgrade` exports
-# these, pinned, to requirements.txt, which tutor-contrib-aspects installs.
+# What the Aspects image needs to run this project. uv.lock pins them, and
+# tutor-contrib-aspects installs the pinned versions from it.
 dependencies = [
     "clickhouse-cityhash",
     "dbt-clickhouse>=1.10",
