@@ -15,3 +15,9 @@ seeds:
         is_interval_closed: UInt8
         is_watched: UInt8
         computed_at: DateTime64(6)
+
+
+  - name: video_playback_events_expected
+    config:
+      column_types:
+        event_id: UUID

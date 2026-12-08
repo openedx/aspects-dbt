@@ -4,3 +4,5 @@ dbt_packages/
 logs/
 coverage.json
 .DS_Store
+.venv/
+__pycache__/

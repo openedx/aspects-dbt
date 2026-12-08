@@ -41,7 +41,8 @@ models:
         description: "The most recent approving_state of the learner's grade"
         data_tests:
           - accepted_values:
-              values: ["passed", "failed"]
+              arguments:
+                values: ["passed", "failed"]
 
   - name: grading_events
     docs:
@@ -137,7 +138,8 @@ models:
         description: '{{ doc("enrollment_status") }}'
         data_tests:
           - accepted_values:
-              values: ["registered", "unregistered"]
+              arguments:
+                values: ["registered", "unregistered"]
       - name: course_grade
         data_type: float32
         description: "The most recent grade for the learner"

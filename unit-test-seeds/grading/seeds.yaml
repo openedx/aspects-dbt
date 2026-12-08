@@ -4,6 +4,7 @@ seeds:
   - name: grading_events_expected
     config:
       column_types:
+        event_id: UUID
         scaled_score: Float32
   - name: dim_student_status_expected
     config:

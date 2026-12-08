@@ -57,7 +57,8 @@ models:
         description: '{{ doc("enrollment_status") }}'
         data_tests:
           - accepted_values:
-              values: [ "registered", "unregistered" ]
+              arguments:
+                values: [ "registered", "unregistered" ]
       - name: course_enrollment_mode_status_cnt
         data_type: Int
         description: "The number of enrollment events for this mode that occurred in the given hour"

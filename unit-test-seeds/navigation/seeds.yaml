@@ -10,3 +10,9 @@ seeds:
     config:
       column_types:
         emission_time: DateTime
+
+
+  - name: navigation_events_expected
+    config:
+      column_types:
+        event_id: UUID

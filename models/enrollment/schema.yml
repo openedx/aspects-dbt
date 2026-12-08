@@ -29,7 +29,8 @@ models:
         description: '{{ doc("enrollment_status") }}'
         data_tests:
           - accepted_values:
-              values: ["registered", "unregistered"]
+              arguments:
+                values: ["registered", "unregistered"]
         data_type: String
       - name: username
         data_type: String
@@ -74,7 +75,8 @@ models:
         description: "Whether a learner is actively enrolled in a course"
         data_tests:
           - accepted_values:
-              values: ["registered", "unregistered"]
+              arguments:
+                values: ["registered", "unregistered"]
 
   - name: dim_most_recent_enrollment
     description: One record per learner per course for the most recent enrollment status
@@ -93,7 +95,8 @@ models:
         description: '{{ doc("enrollment_status") }}'
         data_tests:
           - accepted_values:
-              values: ["registered", "unregistered"]
+              arguments:
+                values: ["registered", "unregistered"]
       - name: enrollment_mode
         data_type: String
         description: '{{ doc("enrollment_mode") }}'

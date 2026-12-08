@@ -91,7 +91,8 @@ models:
         description: "The level at which page views are counted"
         data_tests:
           - accepted_values:
-              values: ["section", "subsection"]
+              arguments:
+                values: ["section", "subsection"]
       - name: actor_id
         data_type: String
         description: '{{ doc("actor_id") }}'

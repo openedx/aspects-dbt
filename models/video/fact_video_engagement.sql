@@ -74,8 +74,8 @@ with
                     )
                 group by org, course_key, subsection_block_id
                 having max(watched) = 0
-            ) array
-        join
+            )
+        array join
             [
                 ('subsection', subsection_with_name, subsection_block_id),
                 ('section', section_with_name, section_block_id)
