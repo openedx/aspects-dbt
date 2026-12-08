@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`dim_most_recent_taxonomies`
+        
+  
+
+  insert into `xapi`.`dim_most_recent_taxonomies`
         ("id", "name", "taxonomy_type")
 with
     latest as (
@@ -24,5 +25,4 @@ inner join
     on latest.id = taxonomy.id
     and taxonomy.time_last_dumped = latest.last_modified
   
-  
-  
+    

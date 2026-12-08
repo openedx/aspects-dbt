@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`dim_problem_results`
+        
+  
+
+  insert into `xapi`.`dim_problem_results`
         ("org", "course_key", "success", "attempts", "actor_id", "problem_number", "problem_name_location", "block_id_short")
 
 with
@@ -57,5 +58,4 @@ select
     block_id_short
 from final_results
   
-  
-  
+    

@@ -1,8 +1,5 @@
 
-  
-  
-   
-    
+        
 
     
         create table `xapi`.`fact_video_watches`
@@ -19,7 +16,7 @@
                     SETTINGS replicated_deduplication_window='0'
 
                     
-            empty
+          empty
           as (
             -- Per learner and video: distinct seconds watched and the most views of any second.
 
@@ -85,5 +82,4 @@
 
           )
         
-  
-  
+    

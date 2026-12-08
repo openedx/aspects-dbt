@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`fact_instance_enrollments`
+        
+  
+
+  insert into `xapi`.`fact_instance_enrollments`
         ("emission_day", "course_key", "enrollment_mode", "enrollment_status", "course_enrollment_mode_status_cnt")
 
 with
@@ -31,5 +32,4 @@ select
 from enrollments
 group by emission_day, course_key, enrollment_mode, enrollment_status
   
-  
-  
+    

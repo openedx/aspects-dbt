@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`enrollment_events`
+        
+  
+
+  insert into `xapi`.`enrollment_events`
         ("event_id", "emission_time", "actor_id", "object_id", "course_key", "org", "verb_id", "enrollment_mode", "enrollment_status")
 
 select
@@ -34,5 +35,4 @@ where
         'http://id.tincanapi.com/verb/unregistered'
     )
   
-  
-  
+    

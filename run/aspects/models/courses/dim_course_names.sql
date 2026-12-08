@@ -28,7 +28,8 @@ inner join
     on latest.org = course_overviews.org
     and latest.course_key = course_overviews.course_key
     and course_overviews.modified = latest.last_modified"
-      )
+      
+  )
 
     )
   LAYOUT(COMPLEX_KEY_HASHED())

@@ -34,7 +34,8 @@ left outer join
     `event_sink`.`user_profile` user_profile
     on user_profile.user_id = most_recent_user_profile.user_id
     and user_profile.time_last_dumped = most_recent_user_profile.time_last_dumped"
-      )
+      
+  )
 
     )
   LAYOUT(COMPLEX_KEY_SPARSE_HASHED())

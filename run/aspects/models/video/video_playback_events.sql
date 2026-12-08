@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`video_playback_events`
+        
+  
+
+  insert into `xapi`.`video_playback_events`
         ("event_id", "emission_time_long", "emission_time", "actor_id", "object_id", "course_key", "org", "verb_id", "video_position", "video_duration")-- The post_hook fixes tables created when emission_time_long was stored as DateTime.
 
 
@@ -87,5 +88,4 @@ select
     video_duration
 from final_results
   
-  
-  
+    

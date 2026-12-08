@@ -32,7 +32,8 @@ inner join
 inner join
     `xapi`.`dim_most_recent_taxonomies` most_recent_taxonomies FINAL
     on most_recent_taxonomies.id = most_recent_tags.taxonomy"
-      )
+      
+  )
 
     )
   LAYOUT(COMPLEX_KEY_HASHED())

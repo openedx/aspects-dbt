@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`dim_course_subsection_items`
+        
+  
+
+  insert into `xapi`.`dim_course_subsection_items`
         ("org", "course_key", "block_type", "section_number", "subsection_number", "section_block_id", "subsection_block_id", "section_with_name", "subsection_with_name", "section_course_order", "subsection_course_order", "course_order", "graded", "item_count")-- How many units, problems and videos each subsection has in its course's latest
 -- publish.
 
@@ -33,5 +34,4 @@ from `xapi`.`dim_course_blocks`
 where in_latest_publish and block_type in ('unit', 'problem', 'video')
 group by org, course_key, block_type, section_number, subsection_number
   
-  
-  
+    

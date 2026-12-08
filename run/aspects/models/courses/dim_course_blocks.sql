@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`dim_course_blocks`
+        
+  
+
+  insert into `xapi`.`dim_course_blocks`
         ("org", "course_key", "course_name", "course_run", "block_id", "section_block_id", "subsection_block_id", "block_name", "section_number", "subsection_number", "hierarchy_location", "display_name_with_location", "course_order", "graded", "block_type", "section_with_name", "subsection_with_name", "section_course_order", "subsection_course_order", "in_latest_publish")-- Course structure, rebuilt from the latest block data on a timer so reports don't
 -- recompute it on every query. Blocks missing from their course's latest publish
 -- (deleted) are kept for reports on past activity, flagged with in_latest_publish =
@@ -122,5 +123,4 @@ left join
     -- `settings final = 1` instead of FINAL, which breaks the unit test fixture.
     settings final = 1
   
-  
-  
+    

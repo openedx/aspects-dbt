@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`dim_most_recent_tags`
+        
+  
+
+  insert into `xapi`.`dim_most_recent_tags`
         ("id", "taxonomy", "parent", "value", "external_id", "lineage")
 with
     latest as (
@@ -27,5 +28,4 @@ select
 from `event_sink`.`tag` tag
 inner join latest on latest.id = tag.id and tag.time_last_dumped = latest.last_modified
   
-  
-  
+    

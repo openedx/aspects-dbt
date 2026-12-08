@@ -1,8 +1,5 @@
 
-  
-  
-   
-    
+        
 
     
         create table `xapi`.`fact_video_watch_intervals`
@@ -20,7 +17,7 @@
                     SETTINGS replicated_deduplication_window='0'
 
                     
-            empty
+          empty
           as (
             -- One row per `played` event and the event that closed it, if any.
 
@@ -81,5 +78,4 @@ with
 
           )
         
-  
-  
+    

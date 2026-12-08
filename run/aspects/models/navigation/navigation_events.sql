@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`navigation_events`
+        
+  
+
+  insert into `xapi`.`navigation_events`
         ("event_id", "emission_time", "actor_id", "block_id", "course_key", "org", "verb_id", "object_type", "starting_position", "ending_point")
 
 select
@@ -41,5 +42,4 @@ select
 from `xapi`.`xapi_events_all_parsed`
 where verb_id in ('https://w3id.org/xapi/dod-isd/verbs/navigated')
   
-  
-  
+    

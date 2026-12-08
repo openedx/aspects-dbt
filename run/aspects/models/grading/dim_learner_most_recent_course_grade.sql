@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`dim_learner_most_recent_course_grade`
+        
+  
+
+  insert into `xapi`.`dim_learner_most_recent_course_grade`
         ("org", "course_key", "actor_id", "course_grade", "emission_time")
 
 with
@@ -39,5 +40,4 @@ select org, course_key, actor_id, course_grade, emission_time
 from ranked_grades
 where rn = 1
   
-  
-  
+    

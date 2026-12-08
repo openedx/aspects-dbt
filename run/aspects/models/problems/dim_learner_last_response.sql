@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`dim_learner_last_response`
+        
+  
+
+  insert into `xapi`.`dim_learner_last_response`
         ("org", "course_key", "object_id", "problem_id", "problem_link", "display_name_with_location", "graded", "actor_id", "course_order", "interaction_type", "attempts", "success", "emission_time", "responses", "scaled_score")
 
 with
@@ -60,5 +61,4 @@ left join
         and final_results.problem_id = blocks.block_id
     )
   
-  
-  
+    

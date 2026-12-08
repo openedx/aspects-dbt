@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`grading_events`
+        
+  
+
+  insert into `xapi`.`grading_events`
         ("event_id", "emission_time", "actor_id", "object_id", "course_key", "org", "verb_id", "scaled_score", "approving_state")
 
 
@@ -66,5 +67,4 @@ where
         = 'http://adlnet.gov/expapi/activities/course'
     )
   
-  
-  
+    

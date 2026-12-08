@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`dim_learner_most_recent_course_state`
+        
+  
+
+  insert into `xapi`.`dim_learner_most_recent_course_state`
         ("org", "course_key", "actor_id", "approving_state", "emission_time")
 
 with
@@ -31,5 +32,4 @@ select org, course_key, actor_id, approving_state, emission_time
 from ranked_status
 where rn = 1
   
-  
-  
+    

@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`fact_instance_events`
+        
+  
+
+  insert into `xapi`.`fact_instance_events`
         ("emission_day", "events_cnt")
 
 select
@@ -18,5 +19,4 @@ select
 from `xapi`.`xapi_events_all_parsed`
 group by emission_day
   
-  
-  
+    

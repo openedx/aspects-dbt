@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`dim_most_recent_enrollment`
+        
+  
+
+  insert into `xapi`.`dim_most_recent_enrollment`
         ("org", "course_key", "actor_id", "enrollment_status", "enrollment_mode", "emission_time")
 
 with
@@ -31,5 +32,4 @@ select org, course_key, actor_id, enrollment_status, enrollment_mode, emission_t
 from ranked_enrollments
 where rn = 1
   
-  
-  
+    

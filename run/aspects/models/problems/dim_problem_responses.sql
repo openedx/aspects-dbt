@@ -1,15 +1,16 @@
 
-  
-    
+      
   
     
     
     
         
-         
 
 
-        insert into `xapi`.`dim_problem_responses`
+        
+  
+
+  insert into `xapi`.`dim_problem_responses`
         ("org", "course_key", "block_id_short", "response", "success", "interaction_type", "problem_number", "problem_name_location", "response_count")
 
 with
@@ -94,5 +95,4 @@ group by
     problem_number,
     problem_name_location
   
-  
-  
+    
