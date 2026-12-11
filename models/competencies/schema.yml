@@ -72,3 +72,100 @@ models:
       - name: time_last_dumped
         data_type: DateTime64(6)
         description: '{{ doc("time_last_dumped") }}'
+
+  - name: dim_most_recent_competency_criteria
+    docs:
+        node_color: '{{ var("color_event_sink") }}'
+    description: "Latest definition of each competency criterion, with its effective mastery rule parsed. Includes archived criteria, criteria in archived groups and deleted criteria. Read with FINAL"
+    columns:
+      - name: id
+        data_type: Int64
+        description: '{{ doc("id") }}'
+      - name: uuid
+        data_type: UUID
+        description: "The criterion's openedx-core uuid"
+      - name: leaf_group_id
+        data_type: Int64
+        description: "The openedx-core leaf criteria group the criterion belongs to"
+      - name: tag_id
+        data_type: Int64
+        description: "Foreign key to the competency tag the criterion assesses"
+      - name: taxonomy_id
+        data_type: Int64
+        description: "Foreign key to the competency's taxonomy"
+      - name: object_id
+        data_type: String
+        description: "The usage key of the assessed subsection"
+      - name: course_key
+        data_type: String
+        description: "The course run of the course-level group above the criterion"
+      - name: rule_source
+        data_type: LowCardinality(String)
+        description: "Where the effective rule comes from: profile or override"
+      - name: rule_profile_id
+        data_type: Int64
+        description: "The openedx-core rule profile id, 0 for an override"
+      - name: rule_type
+        data_type: LowCardinality(String)
+        description: "The effective rule type, such as Grade"
+      - name: rule_payload
+        data_type: String
+        description: "The effective rule payload as JSON, such as {\"op\": \"gte\", \"scale\": \"percent\", \"value\": 0.8}"
+      - name: graded_rule_op
+        data_type: String
+        description: "For Grade rules, the comparison: gte, lte or eq. Empty otherwise"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["gte", "lte", "eq", ""]
+      - name: graded_rule_value
+        data_type: Float64
+        description: "For Grade rules, the threshold as a fraction between 0 and 1. 0 otherwise"
+      - name: archived
+        data_type: UInt8
+        description: "1 if the criterion is archived. Set on the criterion only, not by archiving its criteria group"
+      - name: time_last_dumped
+        data_type: DateTime64(6)
+        description: '{{ doc("time_last_dumped") }}'
+
+  - name: dim_learner_most_recent_competency_criterion_status
+    docs:
+        node_color: '{{ var("color_event_sink") }}'
+    description: "Latest status per learner and competency criterion. Read with FINAL"
+    columns:
+      - name: id
+        data_type: Int64
+        description: '{{ doc("id") }}'
+      - name: actor_id
+        data_type: String
+        description: "The learner's xAPI actor id"
+      - name: criterion_id
+        data_type: Int64
+        description: "Foreign key to the competency criterion"
+      - name: tag_id
+        data_type: Int64
+        description: "Foreign key to the competency tag the criterion assesses"
+      - name: taxonomy_id
+        data_type: Int64
+        description: "Foreign key to the competency's taxonomy"
+      - name: object_id
+        data_type: String
+        description: "The usage key of the assessed subsection"
+      - name: course_key
+        data_type: String
+        description: "The course run of the course-level group above the criterion"
+      - name: status_id
+        data_type: UInt8
+        description: "Mastery status (openedx-core MasteryStatus): 10 AttemptedNotDemonstrated, 30 Demonstrated"
+      - name: status_name
+        data_type: LowCardinality(String)
+        description: "Mastery status name"
+      - name: created
+        data_type: DateTime64(6)
+        description: "When the learner was first graded on the criterion"
+      - name: modified
+        data_type: DateTime64(6)
+        description: "When the status last changed"
+      - name: time_last_dumped
+        data_type: DateTime64(6)
+        description: '{{ doc("time_last_dumped") }}'
