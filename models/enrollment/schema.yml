@@ -103,3 +103,32 @@ models:
       - name: emission_time
         data_type: DateTime
         description: '{{ doc("emission_time") }}'
+  - name: dim_most_recent_course_enrollment
+    docs:
+        node_color: '{{ var("color_event_sink") }}'
+    description: "Latest enrollment state per learner and course run, from the event sink. Unlike dim_most_recent_enrollment it includes learners who enrolled before xAPI collection started"
+    columns:
+      - name: org
+        data_type: String
+        description: '{{ doc("org") }}'
+      - name: course_key
+        data_type: String
+        description: '{{ doc("course_key") }}'
+      - name: actor_id
+        data_type: String
+        description: "The learner's xAPI actor id"
+      - name: enrollment_status
+        data_type: String
+        description: '{{ doc("enrollment_status") }}'
+        data_tests:
+          - accepted_values:
+              values: ["registered", "unregistered"]
+      - name: enrollment_mode
+        data_type: LowCardinality(String)
+        description: '{{ doc("enrollment_mode") }}'
+      - name: created
+        data_type: DateTime64(6)
+        description: "When the learner first enrolled"
+      - name: time_last_dumped
+        data_type: DateTime64(6)
+        description: '{{ doc("time_last_dumped") }}'
