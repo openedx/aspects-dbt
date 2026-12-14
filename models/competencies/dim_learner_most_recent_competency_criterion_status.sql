@@ -5,7 +5,11 @@
 -- No row means the status is not available: openedx-core has not judged the learner
 -- on the criterion, or the row has not reached ClickHouse yet (dump_data_to_clickhouse
 -- --object student_competency_criterion_status).
--- The key dedups per learner and criterion: its course and competency never change.
+-- The key is the row's identity in openedx-core: one status per learner and criterion.
+-- tag_id, taxonomy_id, object_id and course_key are copied from the criterion when the
+-- status is dumped. openedx-core does not stop a criterion from moving to another
+-- group or object tag, so they can be stale: for a criterion's current course and
+-- competency, join dim_most_recent_competency_criteria on criterion_id.
 -- ReplacingMergeTree(time_last_dumped) keeps the latest dump per key only after a
 -- merge: read with FINAL.
 {{
@@ -13,7 +17,7 @@
         materialized="materialized_view",
         schema=env_var("ASPECTS_EVENT_SINK_DATABASE", "event_sink"),
         engine=get_engine("ReplacingMergeTree(time_last_dumped)"),
-        order_by="(course_key, tag_id, actor_id, criterion_id)",
+        order_by="(criterion_id, actor_id)",
         post_hook="OPTIMIZE TABLE {{ this }} {{ on_cluster() }} FINAL",
     )
 }}

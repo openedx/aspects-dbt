@@ -131,7 +131,7 @@ models:
   - name: dim_learner_most_recent_competency_criterion_status
     docs:
         node_color: '{{ var("color_event_sink") }}'
-    description: "Latest status per learner and competency criterion. Read with FINAL"
+    description: "Latest status per learner and competency criterion. tag_id, taxonomy_id, object_id and course_key are the criterion's as of the dump: join dim_most_recent_competency_criteria for its current ones. Read with FINAL"
     columns:
       - name: id
         data_type: Int64
