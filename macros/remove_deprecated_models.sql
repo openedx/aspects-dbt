@@ -60,6 +60,7 @@
         ("view", reporting, "fact_learner_response_attempts"),
         ("view", reporting, "fact_video_segments_mv"),
         ("view", reporting, "fact_video_engagement_mv"),
+        ("view", reporting, "dim_problem_coursewide_avg_mv"),
         ("view", event_sink, "course_enrollment_mv"),
         ("mv", event_sink, "course_relationships"),
         ("mv", xapi, "forum_events"),
