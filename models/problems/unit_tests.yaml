@@ -101,10 +101,10 @@ unit_tests:
     config:
       tags: 'ci'
     given:
-      - input: ref('dim_learner_last_response')
+      - input: ref('problem_events')
         format: sql
         rows: |
-          select * from dim_learner_last_response
+          select * from problem_events_expected
       - input: ref('dim_course_blocks')
         format: sql
         rows: |
